@@ -1,0 +1,60 @@
+:root { --ouro: #f0cd7a; --texto: #ece8dd; --painel: rgba(8, 12, 28, .80); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: #04060f;
+  color: var(--texto);
+  font: 1.15rem/1.7 "EB Garamond", Garamond, Georgia, serif;
+}
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -2;
+  background: linear-gradient(rgba(3,5,14,.35), rgba(3,5,14,.65)), url("fundo.jpg") center / cover no-repeat;
+}
+#estrelas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+#estrelas span {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 6px 1px #fff8;
+  animation: cintilar 5s ease-in-out infinite;
+}
+@keyframes cintilar { 0%, 100% { opacity: .1; } 50% { opacity: .9; } }
+@media (prefers-reduced-motion: reduce) { #estrelas span { animation: none; opacity: .5; } }
+
+header { text-align: center; padding: 4rem 1rem 2rem; text-shadow: 0 2px 14px #000; }
+h1 {
+  font: 700 clamp(2.4rem, 10vw, 5rem)/1.1 Cinzel, serif;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+h1 a { color: var(--ouro); text-decoration: none; text-shadow: 0 0 28px #f29a3c99, 0 2px 10px #000; }
+.lema { font-style: italic; font-size: 1.4rem; margin-top: .5rem; }
+.ref { font-size: .95rem; opacity: .75; }
+
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 2rem; }
+nav a {
+  color: var(--texto); text-decoration: none; padding: .25rem 1rem;
+  border: 1px solid #f0cd7a55; border-radius: 99px; background: var(--painel);
+}
+nav a:hover, nav a.ativo { border-color: var(--ouro); color: var(--ouro); }
+a:focus-visible { outline: 2px solid var(--ouro); outline-offset: 3px; }
+
+main { width: min(920px, 100% - 2rem); margin: 0 auto; }
+.descricao { text-align: center; font-style: italic; margin-bottom: 1.5rem; text-shadow: 0 2px 8px #000; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.cartao, article { background: var(--painel); backdrop-filter: blur(6px); border-radius: 10px; }
+.cartao {
+  display: flex; flex-direction: column; gap: .5rem; padding: 1.4rem;
+  color: inherit; text-decoration: none; border-top: 2px solid var(--cor);
+  transition: transform .25s, box-shadow .25s;
+}
+.cartao:hover { transform: translateY(-4px); box-shadow: 0 0 26px -6px var(--cor); }
+.selo, .voltar { color: var(--cor); font-size: .95rem; text-decoration: none; }
+h2 { font: 500 1.5rem/1.3 Cinzel, serif; color: var(--ouro); }
+time { font-size: .9rem; opacity: .65; }
+
+article { max-width: 700px; margin: 0 auto; padding: clamp(1.4rem, 5vw, 3rem); }
+article h2 { font-size: 2rem; margin-top: 1rem; }
+article p { margin-top: 1.2rem; white-space: pre-line; }
+.divisor { text-align: center; color: var(--cor); margin-top: 2rem; }
+
+footer { text-align: center; padding: 3rem 1rem 2rem; opacity: .7; font-size: .95rem; }
