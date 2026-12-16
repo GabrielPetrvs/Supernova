@@ -16,7 +16,6 @@ function link(href, texto, classe) {
 
 const dataBR = d => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
 
-menu.append(link("#", "Todos"));
 for (const [chave, s] of Object.entries(SECOES)) menu.append(link("#secao/" + chave, s.nome));
 
 function cartao(t) {
